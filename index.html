@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" class="qrcolor">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/src/assets/homepage/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forsa</title>
+  <!-- Preload critical fonts for faster loading -->
+  <link rel="preload" href="/src/fonts/Cairo/Cairo-VariableFont_slnt,wght.ttf" as="font" type="font/ttf" crossorigin="anonymous" />
+  <link rel="preload" href="/src/fonts/Inter/Inter-VariableFont_opsz,wght.ttf" as="font" type="font/ttf" crossorigin="anonymous" />
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+<script>
+  // Check if URL contains 'scan-qr?opportunity_id='
+  const url = window.location.href;
+  // You can use includes() (modern) or indexOf() (for older browser support)
+  if (url.includes('scan-qr?opportunity_id=')) {
+    document.getElementById('qrContainer')
+      .classList.add('qrcolor');
+  }
+</script>
+
+</html>

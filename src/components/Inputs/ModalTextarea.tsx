@@ -1,0 +1,63 @@
+import type React from "react";
+
+import { useField } from "formik";
+import { forwardRef } from "react";
+import { cn } from "../../helpers/HelperFunctions";
+
+interface TextAreaProps
+  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+  name: string;
+
+  hideError?: boolean;
+  customClass?: string;
+  className?: string;
+  rows?: number;
+}
+
+const ModalTextarea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
+  (
+    {
+      customClass,
+      name,
+      className = "",
+
+      hideError = false,
+      rows = 4,
+      ...props
+    },
+    ref
+  ) => {
+    // Get field and meta info from Formik
+    const [field, meta] = useField(name);
+
+    return (
+      <div className={cn("relative w-full mb-3", customClass)}>
+        {/* Floating Label */}
+
+        <div className="relative">
+          {/* TextArea */}
+          <textarea
+            {...field}
+            {...props}
+            ref={ref}
+            id={name}
+            rows={rows}
+            className={`w-full border rounded-2xl bg-[#fff] p-3  focus:outline-none resize-none
+              ${
+                meta.touched && meta.error
+                  ? "border-red-500"
+                  : "border-[#CBCBCB]"
+              } ${className}`}
+          />
+        </div>
+
+        {/* Error Message - Instantly Show When Touched */}
+        {!hideError && meta.touched && meta.error && (
+          <div className="text-red-500 text-sm mt-1">{meta.error}</div>
+        )}
+      </div>
+    );
+  }
+);
+
+export default ModalTextarea;
